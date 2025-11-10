@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Day 5 • Task Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="app-header">
+    <div class="branding">
+      <h1>Task Manager</h1>
+      <p class="subtitle">Stay organized. Ship faster.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span id="count-total">0</span><label>Total</label></div>
+      <div class="stat"><span id="count-completed">0</span><label>Completed</label></div>
+      <div class="stat"><span id="count-pending">0</span><label>Pending</label></div>
+    </div>
+  </header>
+
+  <section class="controls">
+    <form id="new-task-form" class="card form-card">
+      <h2>Create Task</h2>
+      <div class="grid">
+        <label>Title<input id="title" required placeholder="Short title" /></label>
+        <label>Category<input id="category" placeholder="e.g. Work, Personal" value="General" /></label>
+        <label>Priority
+          <select id="priority">
+            <option>Low</option>
+            <option selected>Medium</option>
+            <option>High</option>
+            <option>Urgent</option>
+          </select>
+        </label>
+        <label>Due Date<input id="due_date" type="date" /></label>
+      </div>
+      <label>Description
+        <textarea id="description" placeholder="What needs to be done?"></textarea>
+      </label>
+      <div class="actions">
+        <button type="submit" class="btn primary">Add Task</button>
+        <span id="form-status" class="muted"></span>
+      </div>
+    </form>
+
+    <div class="card filter-card">
+      <h2>Filter &amp; Search</h2>
+      <div class="grid compact">
+        <label>Status
+          <select id="filter-status">
+            <option value="">All</option>
+            <option>To Do</option>
+            <option>In Progress</option>
+            <option>Completed</option>
+          </select>
+        </label>
+        <label>Priority
+          <select id="filter-priority">
+            <option value="">All</option>
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+            <option>Urgent</option>
+          </select>
+        </label>
+        <label>Category<input id="filter-category" placeholder="Category" /></label>
+        <label>Search<input id="filter-q" placeholder="Title or description..." /></label>
+      </div>
+      <div class="checkbox-row">
+        <label><input type="checkbox" id="filter-overdue"> Show only overdue</label>
+      </div>
+      <div class="actions">
+        <button id="btn-clear" class="btn">Clear</button>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <ul id="task-list" class="task-list" aria-live="polite"></ul>
+  </main>
+
+  <footer class="footer">
+    <p>Built for Day 5 Final Project. Drag tasks to reorder. Overdue dates show in red, due today in yellow.</p>
+  </footer>
+
+  <template id="task-item-template">
+    <li class="task card" draggable="true">
+      <div class="badge priority"></div>
+      <div class="content">
+        <div class="row">
+          <h3 class="title"></h3>
+          <div class="meta">
+            <span class="chip status"></span>
+            <span class="chip category"></span>
+            <span class="chip due"></span>
+          </div>
+        </div>
+        <p class="desc"></p>
+        <div class="row actions">
+          <div class="left">
+            <select class="status-select">
+              <option>To Do</option>
+              <option>In Progress</option>
+              <option>Completed</option>
+            </select>
+          </div>
+          <div class="right">
+            <button class="btn small edit">Edit</button>
+            <button class="btn small danger delete">Delete</button>
+          </div>
+        </div>
+      </div>
+    </li>
+  </template>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-content card">
+      <h3>Edit Task</h3>
+      <form id="edit-form">
+        <input type="hidden" id="edit-id" />
+        <label>Title<input id="edit-title" required /></label>
+        <label>Description<textarea id="edit-description"></textarea></label>
+        <div class="grid compact">
+          <label>Priority
+            <select id="edit-priority">
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+              <option>Urgent</option>
+            </select>
+          </label>
+          <label>Status
+            <select id="edit-status">
+              <option>To Do</option>
+              <option>In Progress</option>
+              <option>Completed</option>
+            </select>
+          </label>
+          <label>Due Date<input type="date" id="edit-due" /></label>
+          <label>Category<input id="edit-category" /></label>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn primary">Save</button>
+          <button type="button" id="edit-cancel" class="btn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
